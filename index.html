@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jemputan Walimatul Urus | Herlina & Mohd Fahad</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            classic: ['"Cormorant Garamond"', 'serif'],
+            body: ['"Inter"', 'sans-serif'],
+            jawi: ['"Amiri"', 'serif']
+          },
+          colors: {
+            emeraldDeep: '#063f35',
+            emeraldSoft: '#0f6b57',
+            emeraldDark: '#021714',
+            goldClassic: '#d7b56d',
+            goldLight: '#f5e3aa',
+            creamClassic: '#fff7df',
+            ivorySoft: '#fffaf0'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- React + Babel CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    html { scroll-behavior: smooth; }
+
+    body {
+      color: #fff7df;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(215,181,109,0.20), transparent 28%),
+        radial-gradient(circle at 80% 20%, rgba(245,227,170,0.10), transparent 24%),
+        linear-gradient(135deg, #021714 0%, #063f35 48%, #020f0d 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .islamic-pattern {
+      background-image:
+        linear-gradient(30deg, rgba(215,181,109,0.11) 12%, transparent 12.5%, transparent 87%, rgba(215,181,109,0.11) 87.5%, rgba(215,181,109,0.11)),
+        linear-gradient(150deg, rgba(215,181,109,0.11) 12%, transparent 12.5%, transparent 87%, rgba(215,181,109,0.11) 87.5%, rgba(215,181,109,0.11)),
+        linear-gradient(30deg, rgba(215,181,109,0.11) 12%, transparent 12.5%, transparent 87%, rgba(215,181,109,0.11) 87.5%, rgba(215,181,109,0.11)),
+        linear-gradient(150deg, rgba(215,181,109,0.11) 12%, transparent 12.5%, transparent 87%, rgba(215,181,109,0.11) 87.5%, rgba(215,181,109,0.11));
+      background-size: 70px 120px;
+      background-position: 0 0, 0 0, 35px 60px, 35px 60px;
+    }
+
+    .gold-border {
+      border: 1px solid rgba(215, 181, 109, 0.55);
+      box-shadow:
+        0 0 0 1px rgba(245, 227, 170, 0.15) inset,
+        0 24px 70px rgba(0, 0, 0, 0.35);
+    }
+
+    .glass {
+      background: rgba(255, 247, 223, 0.08);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(215,181,109,0.25);
+    }
+
+    .ornament { position: relative; display: inline-block; }
+
+    .ornament::before,
+    .ornament::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 72px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #d7b56d, transparent);
+    }
+
+    .ornament::before { right: 100%; margin-right: 16px; }
+    .ornament::after { left: 100%; margin-left: 16px; }
+
+    .petal {
+      position: fixed;
+      top: -10vh;
+      width: 10px;
+      height: 16px;
+      background: rgba(245, 227, 170, 0.65);
+      border-radius: 80% 10% 80% 10%;
+      animation: fall linear infinite;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.9; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    .fade-in { animation: fadeIn 0.8s ease both; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .pulse-gold { animation: pulseGold 2.4s ease-in-out infinite; }
+
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 0 rgba(215,181,109,0.0); }
+      50% { box-shadow: 0 0 38px rgba(215,181,109,0.35); }
+    }
+
+    .gold-text {
+      background: linear-gradient(135deg, #fff7df, #d7b56d, #f5e3aa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .keris-line {
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(215,181,109,0.9), transparent);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .petal { animation: none; display: none; }
+      .pulse-gold { animation: none; }
+      .fade-in { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useEffect, useMemo, useState } = React;
+
+    const wedding = {
+      bride: "Herlina Ismail",
+      groom: "Mohd Fahad Kimrajar",
+      dateText: "Ahad, 19 Julai 2026",
+      timeText: "08.00 Pagi – 03.00 Petang",
+      venue: "Sabah International Convention Centre (SICC)",
+      location: "Kota Kinabalu, Sabah",
+      start: new Date("2026-07-19T08:00:00+08:00"),
+      end: new Date("2026-07-19T15:00:00+08:00"),
+      mapUrl: "https://www.google.com/maps/search/?api=1&query=Sabah%20International%20Convention%20Centre%20SICC%20Kota%20Kinabalu",
+      // GANTI dengan nombor WhatsApp sebenar (format: kod negara tanpa +, contoh 60123456789)
+      whatsappNumber: "601136875134"
+    };
+
+    // Reveal-on-scroll wrapper — gives each section its own entrance motion
+    // instead of everything firing once on mount. Respects prefers-reduced-motion via CSS.
+    function Reveal({ children, className = "" }) {
+      const ref = React.useRef(null);
+      const [show, setShow] = useState(false);
+
+      useEffect(() => {
+        const node = ref.current;
+        if (!node) return;
+
+        const observer = new IntersectionObserver(
+          ([entry]) => {
+            if (entry.isIntersecting) {
+              setShow(true);
+              observer.disconnect();
+            }
+          },
+          { threshold: 0.15 }
+        );
+
+        observer.observe(node);
+        return () => observer.disconnect();
+      }, []);
+
+      return (
+        <div ref={ref} className={`reveal ${show ? "show" : ""} ${className}`}>
+          {children}
+        </div>
+      );
+    }
+
+    // Nama tetamu peribadi — sokong pautan seperti ?kepada=Ahmad%20Sekeluarga
+    function getGuestName() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get("kepada") || params.get("to") || "";
+    }
+
+    function App() {
+      const [opened, setOpened] = useState(false);
+      const [rsvpOpen, setRsvpOpen] = useState(false);
+      const [copied, setCopied] = useState(false);
+      const [night, setNight] = useState(false);
+      const [musicOn, setMusicOn] = useState(false);
+      const audioRef = React.useRef(null);
+      const guestName = useMemo(() => getGuestName(), []);
+
+      const startMusic = () => {
+        const audio = audioRef.current;
+        if (!audio) return;
+        audio.volume = 0.5;
+        audio.play().then(() => setMusicOn(true)).catch(() => setMusicOn(false));
+      };
+
+      const toggleMusic = () => {
+        const audio = audioRef.current;
+        if (!audio) return;
+        if (musicOn) {
+          audio.pause();
+          setMusicOn(false);
+        } else {
+          startMusic();
+        }
+      };
+
+      const petals = useMemo(() => {
+        return Array.from({ length: 20 }, (_, i) => ({
+          id: i,
+          left: `${Math.random() * 100}%`,
+          duration: `${8 + Math.random() * 10}s`,
+          delay: `${Math.random() * 8}s`,
+          scale: 0.6 + Math.random() * 0.8
+        }));
+      }, []);
+
+      const copyLocation = async () => {
+        const text = `${wedding.venue}, ${wedding.location}`;
+        try {
+          await navigator.clipboard.writeText(text);
+          setCopied(true);
+          setTimeout(() => setCopied(false), 1800);
+        } catch {
+          alert(text);
+        }
+      };
+
+      const downloadCalendar = () => {
+        const formatICSDate = (date) => date.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+
+        const ics = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//Jemputan Kahwin//Herlina Fahad//MS",
+          "BEGIN:VEVENT",
+          `UID:herlina-fahad-wedding-${Date.now()}@jemputan`,
+          `DTSTAMP:${formatICSDate(new Date())}`,
+          `DTSTART:${formatICSDate(wedding.start)}`,
+          `DTEND:${formatICSDate(wedding.end)}`,
+          "SUMMARY:Walimatul Urus Herlina Ismail & Mohd Fahad Kimrajar",
+          `LOCATION:${wedding.venue}, ${wedding.location}`,
+          "DESCRIPTION:Dengan segala hormatnya dijemput hadir ke majlis walimatul urus Herlina Ismail dan Mohd Fahad Kimrajar.",
+          "END:VEVENT",
+          "END:VCALENDAR"
+        ].join("\r\n");
+
+        const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "walimatul-urus-herlina-fahad.ics";
+        link.click();
+        URL.revokeObjectURL(url);
+      };
+
+      return (
+        <main className={`${night ? "brightness-90 saturate-90" : ""} relative min-h-screen text-creamClassic font-body overflow-hidden`}>
+          <div className="fixed inset-0 islamic-pattern opacity-35"></div>
+
+          {petals.map((petal) => (
+            <span
+              key={petal.id}
+              className="petal"
+              style={{
+                left: petal.left,
+                animationDuration: petal.duration,
+                animationDelay: petal.delay,
+                transform: `scale(${petal.scale})`
+              }}
+            />
+          ))}
+
+          {!opened ? (
+            <OpeningScreen
+              onOpen={() => {
+                setOpened(true);
+                startMusic();
+              }}
+              guestName={guestName}
+            />
+          ) : (
+            <Invitation
+              onRSVP={() => setRsvpOpen(true)}
+              onCopy={copyLocation}
+              copied={copied}
+              onCalendar={downloadCalendar}
+              night={night}
+              setNight={setNight}
+              guestName={guestName}
+              musicOn={musicOn}
+              onToggleMusic={toggleMusic}
+            />
+          )}
+
+          <audio ref={audioRef} loop preload="none">
+            {/* GANTI src ni dengan fail lagu korang sendiri (letak mp3 sama folder dengan html ni) */}
+            <source src="musik-kahwin.mp3" type="audio/mpeg" />
+          </audio>
+
+          {rsvpOpen && (
+            <RSVPModal
+              onClose={() => setRsvpOpen(false)}
+              guestName={guestName}
+            />
+          )}
+        </main>
+      );
+    }
+
+    function OpeningScreen({ onOpen, guestName }) {
+      return (
+        <section className="relative z-10 min-h-screen flex items-center justify-center px-5">
+          <div className="w-full max-w-xl text-center gold-border rounded-[2rem] bg-emeraldDeep/85 px-7 py-12 fade-in">
+            <p className="font-jawi text-goldLight text-3xl mb-4">
+              بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ
+            </p>
+
+            <p className="uppercase tracking-[0.35em] text-xs text-goldClassic mb-6">
+              Warkah Jemputan Walimatul Urus
+            </p>
+
+            {guestName && (
+              <p className="mb-2 text-creamClassic/70 text-sm">
+                Kepada Yth.
+              </p>
+            )}
+            {guestName && (
+              <p className="mb-6 font-classic text-2xl text-goldLight font-semibold">
+                {guestName}
+              </p>
+            )}
+
+            <h1 className="font-classic text-5xl md:text-7xl font-bold leading-tight gold-text">
+              Herlina
+              <span className="block text-3xl md:text-4xl my-2 text-creamClassic">&</span>
+              Fahad
+            </h1>
+
+            <div className="my-8 flex justify-center">
+              <div className="keris-line w-48"></div>
+            </div>
+
+            <p className="font-classic text-xl md:text-2xl leading-relaxed text-creamClassic/90">
+              Dengan adat bersendi syarak,
+              kami mengutuskan undangan penuh takzim buat tuan dan puan.
+            </p>
+
+            <button
+              onClick={onOpen}
+              className="mt-10 rounded-full bg-goldClassic px-8 py-4 text-emeraldDeep font-bold tracking-wide hover:bg-goldLight transition pulse-gold"
+            >
+              Buka Warkah
+            </button>
+
+            <p className="mt-7 text-xs text-creamClassic/55">
+              Sentuh untuk membuka jemputan
+            </p>
+          </div>
+        </section>
+      );
+    }
+
+    function Invitation({ onRSVP, onCopy, copied, onCalendar, night, setNight, guestName, musicOn, onToggleMusic }) {
+      return (
+        <section className="relative z-10 pb-16 fade-in">
+          <FloatingNav
+            onRSVP={onRSVP}
+            onCalendar={onCalendar}
+            night={night}
+            setNight={setNight}
+            musicOn={musicOn}
+            onToggleMusic={onToggleMusic}
+          />
+
+          <Hero onRSVP={onRSVP} guestName={guestName} />
+
+          <Reveal className="px-5 -mt-8 relative z-20">
+            <div className="mx-auto max-w-5xl grid md:grid-cols-3 gap-4">
+              <InfoCard title="Tarikh" value={wedding.dateText} sub="Hari Ahad yang berbahagia" />
+              <InfoCard title="Masa" value={wedding.timeText} sub="Santapan & persandingan" />
+              <InfoCard title="Tempat" value={wedding.venue} sub={wedding.location} />
+            </div>
+          </Reveal>
+
+          <Reveal><BlessingSection /></Reveal>
+          <Reveal><CountdownSection /></Reveal>
+          <Reveal><EventFlow /></Reveal>
+          <Reveal><LocationSection onCopy={onCopy} copied={copied} /></Reveal>
+          <Reveal><DuaSection /></Reveal>
+
+          <Reveal className="px-5 mt-12">
+            <div className="mx-auto max-w-3xl rounded-[2rem] glass p-8 text-center">
+              <p className="font-classic text-3xl md:text-4xl text-goldLight">
+                Kehadiran tuan dan puan
+              </p>
+              <p className="mt-4 text-creamClassic/80 leading-relaxed">
+                Ibarat seri menyinari balai, ibarat bunga mewangi taman.
+                Doa restu sekalian amatlah kami hargai buat bekalan bahagia kedua mempelai.
+              </p>
+
+              <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+                <button
+                  onClick={onRSVP}
+                  className="rounded-full bg-goldClassic px-7 py-3 text-emeraldDeep font-bold hover:bg-goldLight transition"
+                >
+                  Sahkan Kehadiran
+                </button>
+
+                <a
+                  href={wedding.mapUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-full border border-goldClassic/50 px-7 py-3 text-goldLight font-semibold hover:bg-goldClassic/10 transition"
+                >
+                  Buka Peta
+                </a>
+              </div>
+            </div>
+          </Reveal>
+
+          <footer className="text-center px-5 mt-14 mb-20 text-creamClassic/55 text-sm">
+            <p className="font-classic text-2xl text-goldClassic mb-2">
+              Terima kasih atas doa dan kehadiran.
+            </p>
+            <p>Walimatul Urus Herlina Ismail & Mohd Fahad Kimrajar</p>
+          </footer>
+        </section>
+      );
+    }
+
+    function FloatingNav({ onRSVP, onCalendar, night, setNight, musicOn, onToggleMusic }) {
+      return (
+        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-xl">
+          <div className="rounded-full glass px-3 py-3 flex items-center justify-between gap-2">
+            <a href="#aturcara" className="text-xs sm:text-sm px-3 py-2 rounded-full hover:bg-goldClassic/15 transition">
+              Atur Cara
+            </a>
+
+            <button onClick={onCalendar} aria-label="Muat turun kalendar" className="text-xs sm:text-sm px-3 py-2 rounded-full hover:bg-goldClassic/15 transition">
+              Kalendar
+            </button>
+
+            <button onClick={onRSVP} aria-label="Sahkan kehadiran" className="text-xs sm:text-sm px-4 py-2 rounded-full bg-goldClassic text-emeraldDeep font-bold">
+              RSVP
+            </button>
+
+            <button
+              onClick={onToggleMusic}
+              aria-label={musicOn ? "Matikan muzik" : "Hidupkan muzik"}
+              className="text-xs sm:text-sm px-3 py-2 rounded-full hover:bg-goldClassic/15 transition"
+            >
+              {musicOn ? "🔊" : "🔇"}
+            </button>
+
+            <button
+              onClick={() => setNight(!night)}
+              aria-label="Tukar mod paparan"
+              className="text-xs sm:text-sm px-3 py-2 rounded-full hover:bg-goldClassic/15 transition"
+            >
+              {night ? "Seri" : "Malam"}
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    function Hero({ onRSVP, guestName }) {
+      return (
+        <header className="relative min-h-screen flex items-center justify-center px-5 pt-10 pb-40">
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-emeraldDeep/10 to-emeraldDeep"></div>
+
+          <div className="relative max-w-5xl mx-auto text-center">
+            <div className="inline-flex items-center gap-3 rounded-full border border-goldClassic/40 bg-emeraldDeep/50 px-5 py-2 mb-7">
+              <span className="h-2 w-2 rounded-full bg-goldClassic"></span>
+              <span className="text-xs uppercase tracking-[0.28em] text-goldLight">
+                Walimatul Urus
+              </span>
+            </div>
+
+            {guestName && (
+              <p className="mb-3 text-creamClassic/70 text-sm">
+                Jemputan ini khas buat <span className="text-goldLight font-semibold">{guestName}</span>
+              </p>
+            )}
+
+            <p className="font-jawi text-goldLight text-4xl md:text-5xl mb-5">
+              بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ
+            </p>
+
+            <p className="font-classic text-xl md:text-2xl text-creamClassic/80 max-w-2xl mx-auto leading-relaxed">
+              Dengan segala hormat lagi takzim, kami menyusun jari sepuluh
+              menjemput tuan dan puan hadir menyerikan majlis perkahwinan
+              putera dan puteri kami.
+            </p>
+
+            <div className="mt-10">
+              <p className="ornament font-classic text-goldClassic text-2xl">
+                Mempelai
+              </p>
+
+              <h1 className="mt-6 font-classic text-6xl md:text-8xl font-bold leading-none gold-text">
+                {wedding.bride}
+              </h1>
+
+              <div className="my-5 flex justify-center items-center gap-4">
+                <div className="h-px w-20 bg-gradient-to-r from-transparent to-goldClassic"></div>
+                <span className="font-classic text-4xl text-creamClassic">&</span>
+                <div className="h-px w-20 bg-gradient-to-l from-transparent to-goldClassic"></div>
+              </div>
+
+              <h2 className="font-classic text-5xl md:text-7xl font-bold leading-none gold-text">
+                {wedding.groom}
+              </h2>
+            </div>
+
+            <div className="mt-10 rounded-[2rem] glass p-6 max-w-2xl mx-auto">
+              <p className="text-goldLight font-semibold">{wedding.dateText}</p>
+              <p className="mt-1 text-creamClassic/80">{wedding.timeText}</p>
+              <p className="mt-4 text-creamClassic/90 font-medium">{wedding.venue}</p>
+              <p className="text-creamClassic/65">{wedding.location}</p>
+            </div>
+
+            <button
+              onClick={onRSVP}
+              className="mt-9 rounded-full bg-goldClassic px-8 py-4 text-emeraldDeep font-bold hover:bg-goldLight transition"
+            >
+              Sahkan Kehadiran
+            </button>
+          </div>
+        </header>
+      );
+    }
+
+    function InfoCard({ title, value, sub }) {
+      return (
+        <div className="rounded-[1.5rem] bg-creamClassic text-emeraldDeep p-6 gold-border">
+          <p className="uppercase tracking-[0.22em] text-[11px] text-emeraldSoft font-bold">{title}</p>
+          <h3 className="mt-3 font-classic text-3xl font-bold leading-tight">{value}</h3>
+          <p className="mt-2 text-sm text-emeraldDeep/65">{sub}</p>
+        </div>
+      );
+    }
+
+    function BlessingSection() {
+      return (
+        <section className="px-5 mt-16">
+          <div className="mx-auto max-w-4xl text-center">
+            <p className="ornament font-classic text-goldClassic text-2xl">
+              Seuntai Bicara
+            </p>
+
+            <div className="mt-7 rounded-[2rem] glass p-7 md:p-10">
+              <p className="font-classic text-3xl md:text-4xl leading-relaxed text-goldLight">
+                Seumpama sirih pulang ke gagang,
+                seumpama pinang dibelah dua,
+                demikianlah indahnya aturan Ilahi,
+                mempertemukan dua hati dalam satu ikatan suci.
+              </p>
+
+              <p className="mt-6 text-creamClassic/78 leading-loose">
+                Maka dengan limpah kasih dan rahmat Allah SWT, kami menjemput
+                tuan dan puan seisi keluarga untuk hadir bertandang,
+                membawa seri, menyulam doa, serta merestui langkah pertama
+                kedua mempelai menuju bahtera rumah tangga.
+              </p>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function CountdownSection() {
+      const [timeLeft, setTimeLeft] = useState(getTimeLeft());
+
+      function getTimeLeft() {
+        const total = wedding.start - new Date();
+
+        if (total <= 0) {
+          return { hari: 0, jam: 0, minit: 0, saat: 0 };
+        }
+
+        return {
+          hari: Math.floor(total / (1000 * 60 * 60 * 24)),
+          jam: Math.floor((total / (1000 * 60 * 60)) % 24),
+          minit: Math.floor((total / 1000 / 60) % 60),
+          saat: Math.floor((total / 1000) % 60)
+        };
+      }
+
+      useEffect(() => {
+        const timer = setInterval(() => setTimeLeft(getTimeLeft()), 1000);
+        return () => clearInterval(timer);
+      }, []);
+
+      return (
+        <section className="px-5 mt-16">
+          <div className="mx-auto max-w-4xl text-center">
+            <p className="font-classic text-3xl md:text-4xl text-goldLight">
+              Menghitung Detik Bahagia
+            </p>
+
+            <div className="mt-7 grid grid-cols-4 gap-3">
+              {Object.entries(timeLeft).map(([label, value]) => (
+                <div key={label} className="rounded-2xl glass p-4 md:p-6">
+                  <p className="font-classic text-4xl md:text-6xl font-bold text-goldLight">
+                    {String(value).padStart(2, "0")}
+                  </p>
+                  <p className="mt-1 text-xs md:text-sm uppercase tracking-[0.18em] text-creamClassic/65">
+                    {label}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function EventFlow() {
+      const events = [
+        {
+          time: "08.00 Pagi",
+          title: "Ketibaan Tetamu",
+          desc: "Tuan dan puan disambut mesra dengan penuh adat dan santun."
+        },
+        {
+          time: "10.30 Pagi",
+          title: "Majlis Santapan",
+          desc: "Jamuan disediakan buat tetamu yang hadir membawa seri."
+        },
+        {
+          time: "12.00 Tengah Hari",
+          title: "Persandingan Mempelai",
+          desc: "Dua mempelai diraikan di pelamin indah penuh restu."
+        },
+        {
+          time: "03.00 Petang",
+          title: "Majlis Berakhir",
+          desc: "Majlis ditutup dengan ucapan terima kasih dan doa bahagia."
+        }
+      ];
+
+      return (
+        <section id="aturcara" className="px-5 mt-16">
+          <div className="mx-auto max-w-4xl">
+            <div className="text-center">
+              <p className="ornament font-classic text-goldClassic text-2xl">
+                Atur Cara Majlis
+              </p>
+              <h2 className="mt-4 font-classic text-4xl md:text-5xl text-goldLight">
+                Tertib Hari Bahagia
+              </h2>
+            </div>
+
+            <div className="mt-9 space-y-4">
+              {events.map((item, index) => (
+                <div key={index} className="rounded-[1.5rem] glass p-5 md:p-6 flex gap-5 items-start">
+                  <div className="min-w-24 text-center rounded-2xl bg-goldClassic text-emeraldDeep px-3 py-3 font-bold">
+                    {item.time}
+                  </div>
+                  <div>
+                    <h3 className="font-classic text-3xl text-goldLight">{item.title}</h3>
+                    <p className="mt-1 text-creamClassic/72 leading-relaxed">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function LocationSection({ onCopy, copied }) {
+      return (
+        <section className="px-5 mt-16">
+          <div className="mx-auto max-w-5xl rounded-[2rem] overflow-hidden gold-border bg-emeraldDeep/80">
+            <div className="grid md:grid-cols-2">
+              <div className="p-8 md:p-10">
+                <p className="uppercase tracking-[0.28em] text-xs text-goldClassic">
+                  Lokasi Majlis
+                </p>
+
+                <h2 className="mt-4 font-classic text-4xl md:text-5xl text-goldLight">
+                  {wedding.venue}
+                </h2>
+
+                <p className="mt-3 text-creamClassic/75">
+                  {wedding.location}
+                </p>
+
+                <p className="mt-6 leading-loose text-creamClassic/75">
+                  Sudilah kiranya tuan dan puan hadir ke balai majlis,
+                  menambah seri suasana dan mengindahkan hari perkahwinan
+                  kedua mempelai.
+                </p>
+
+                <div className="mt-8 flex flex-col sm:flex-row gap-3">
+                  <a
+                    href={wedding.mapUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="rounded-full bg-goldClassic px-6 py-3 text-emeraldDeep font-bold text-center hover:bg-goldLight transition"
+                  >
+                    Buka Google Maps
+                  </a>
+
+                  <button
+                    onClick={onCopy}
+                    className="rounded-full border border-goldClassic/50 px-6 py-3 text-goldLight font-semibold hover:bg-goldClassic/10 transition"
+                  >
+                    {copied ? "Lokasi Disalin" : "Salin Lokasi"}
+                  </button>
+                </div>
+              </div>
+
+              <div className="min-h-[300px] bg-creamClassic/95 p-6 flex items-center justify-center">
+                <div className="w-full h-full rounded-[1.5rem] border border-emeraldDeep/15 bg-[radial-gradient(circle_at_center,_rgba(15,107,87,0.20),_transparent_35%),linear-gradient(135deg,_#fff7df,_#f5e3aa)] flex items-center justify-center text-center p-8">
+                  <div>
+                    <p className="font-classic text-5xl text-emeraldDeep">SICC</p>
+                    <p className="mt-2 text-emeraldDeep/75 font-semibold">
+                      Sabah International Convention Centre
+                    </p>
+                    <p className="text-emeraldDeep/60">
+                      Kota Kinabalu, Sabah
+                    </p>
+                    <div className="mt-6 mx-auto w-24 h-24 rounded-full border-4 border-goldClassic flex items-center justify-center">
+                      <span className="text-4xl">⌖</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function DuaSection() {
+      return (
+        <section className="px-5 mt-16">
+          <div className="mx-auto max-w-4xl rounded-[2rem] glass p-8 md:p-12 text-center">
+            <p className="font-jawi text-4xl md:text-5xl text-goldLight leading-relaxed">
+              بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
+            </p>
+
+            <p className="mt-6 font-classic text-3xl md:text-4xl text-goldLight">
+              Semoga Allah memberkati kalian berdua
+            </p>
+
+            <p className="mt-4 text-creamClassic/75 leading-loose">
+              Mudah-mudahan rumah tangga yang dibina bernaung di bawah rahmat-Nya,
+              dipenuhi kasih sayang, disulami kesetiaan, serta kekal bahagia
+              hingga ke syurga.
+            </p>
+          </div>
+        </section>
+      );
+    }
+
+    function RSVPModal({ onClose, guestName }) {
+      const [name, setName] = useState(guestName || "");
+      const [attendance, setAttendance] = useState("Hadir");
+      const [message, setMessage] = useState("");
+      const [saved, setSaved] = useState(false);
+
+      const submitRSVP = (e) => {
+        e.preventDefault();
+
+        const text =
+          `RSVP Walimatul Urus Herlina & Fahad\n\n` +
+          `Nama: ${name}\n` +
+          `Kehadiran: ${attendance}\n` +
+          (message ? `Ucapan: ${message}\n` : "");
+
+        const waUrl = `https://wa.me/${wedding.whatsappNumber}?text=${encodeURIComponent(text)}`;
+        window.open(waUrl, "_blank");
+
+        setSaved(true);
+        setTimeout(() => {
+          setSaved(false);
+          onClose();
+        }, 1200);
+      };
+
+      return (
+        <div className="fixed inset-0 z-[100] bg-black/70 backdrop-blur-sm flex items-center justify-center px-5">
+          <div className="w-full max-w-lg rounded-[2rem] bg-creamClassic text-emeraldDeep p-7 gold-border fade-in">
+            <div className="flex justify-between gap-4 items-start">
+              <div>
+                <p className="uppercase tracking-[0.25em] text-xs text-emeraldSoft font-bold">
+                  Sahkan Kehadiran
+                </p>
+                <h2 className="mt-2 font-classic text-4xl font-bold">
+                  RSVP Majlis
+                </h2>
+              </div>
+
+              <button
+                onClick={onClose}
+                aria-label="Tutup borang RSVP"
+                className="h-10 w-10 rounded-full border border-emeraldDeep/20 hover:bg-emeraldDeep/10 transition"
+              >
+                ×
+              </button>
+            </div>
+
+            {saved ? (
+              <div className="py-12 text-center">
+                <div className="mx-auto h-16 w-16 rounded-full bg-emeraldDeep text-goldLight flex items-center justify-center text-3xl">
+                  ✓
+                </div>
+                <p className="mt-5 font-classic text-3xl">
+                  Terima kasih
+                </p>
+                <p className="mt-2 text-emeraldDeep/70">
+                  WhatsApp telah dibuka — sila hantar mesej untuk lengkapkan RSVP.
+                </p>
+              </div>
+            ) : (
+              <form onSubmit={submitRSVP} className="mt-7 space-y-4">
+                <div>
+                  <label className="text-sm font-semibold">Nama Tetamu</label>
+                  <input
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Contoh: Ahmad sekeluarga"
+                    className="mt-2 w-full rounded-2xl border border-emeraldDeep/20 bg-white px-4 py-3 outline-none focus:border-goldClassic"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-sm font-semibold">Kehadiran</label>
+                  <select
+                    value={attendance}
+                    onChange={(e) => setAttendance(e.target.value)}
+                    className="mt-2 w-full rounded-2xl border border-emeraldDeep/20 bg-white px-4 py-3 outline-none focus:border-goldClassic"
+                  >
+                    <option>Hadir</option>
+                    <option>Tidak Dapat Hadir</option>
+                    <option>Belum Pasti</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="text-sm font-semibold">Ucapan / Doa</label>
+                  <textarea
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    placeholder="Tulis ucapan ringkas buat kedua mempelai..."
+                    rows="4"
+                    className="mt-2 w-full rounded-2xl border border-emeraldDeep/20 bg-white px-4 py-3 outline-none focus:border-goldClassic"
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full rounded-full bg-emeraldDeep text-goldLight px-6 py-4 font-bold hover:bg-emeraldSoft transition"
+                >
+                  Hantar RSVP via WhatsApp
+                </button>
+
+                <p className="text-xs text-emeraldDeep/55 text-center">
+                  Tekan hantar — WhatsApp akan terbuka dengan mesej RSVP tuan/puan
+                  yang sudah siap diisi, tinggal hantar sahaja.
+                </p>
+              </form>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
